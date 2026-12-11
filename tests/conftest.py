@@ -6,15 +6,19 @@ from app import create_app
 
 
 @pytest.fixture()
-def client(tmp_path):
+def app(tmp_path):
     db_file = tmp_path / "test_notes.db"
-    app = create_app(
+    return create_app(
         {
             "TESTING": True,
             "DATABASE": str(db_file),
             "JWT_SECRET_KEY": secrets.token_hex(32),
         }
     )
+
+
+@pytest.fixture()
+def client(app):
     with app.test_client() as test_client:
         yield test_client
 
